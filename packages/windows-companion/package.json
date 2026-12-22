@@ -1,0 +1,11 @@
+{
+  "name": "@devos/windows-companion",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Authenticated local companion agent for DevOS on Windows 10/11 — restricted workspace access, runtime detection, winget checks, and Ollama bridging.",
+  "scripts": {
+    "start": "node --import tsx src/index.ts"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,551 @@
+{
+  "schemaVersion": 3,
+  "appliedMigrations": [
+    "001_initial_devos_schema",
+    "002_free_tier_providers",
+    "003_freellmapi_provider"
+  ],
+  "projects": [
+    {
+      "id": "proj_task_api",
+      "name": "acme-task-api",
+      "description": "Runnable Node.js HTTP REST API with built-in unit test suite and Dockerfile.",
+      "template": "node-express-ts",
+      "rootPath": "/app/applet/.devos-workspaces/proj_task_api",
+      "runtime": "node",
+      "entryPoint": "server.js",
+      "createdAt": "2026-12-22T11:39:22.926Z",
+      "updatedAt": "2026-12-22T11:39:22.926Z",
+      "gitInitialized": false,
+      "protectedFiles": [
+        ".env",
+        "package-lock.json",
+        "Dockerfile"
+      ]
+    },
+    {
+      "id": "proj_pulse_web",
+      "name": "pulse-status-page",
+      "description": "Previewable HTML/CSS/JS web application editable live in Monaco.",
+      "template": "react-vite",
+      "rootPath": "/app/applet/.devos-workspaces/proj_pulse_web",
+      "runtime": "static",
+      "entryPoint": "index.html",
+      "createdAt": "2026-12-22T11:39:22.926Z",
+      "updatedAt": "2026-12-22T11:39:22.926Z",
+      "gitInitialized": false,
+      "protectedFiles": [
+        ".env"
+      ]
+    }
+  ],
+  "providers": [
+    {
+      "id": "prov_gemini",
+      "providerType": "gemini",
+      "name": "Gemini (Google AI)",
+      "enabled": true,
+      "keySource": "env",
+      "hasCredentials": true,
+      "envVarName": "GEMINI_API_KEY",
+      "status": "connected",
+      "notes": "Managed server-side via GEMINI_API_KEY environment secret using @google/genai Interactions API."
+    },
+    {
+      "id": "prov_openai",
+      "providerType": "openai",
+      "name": "OpenAI",
+      "baseUrl": "https://api.openai.com/v1",
+      "enabled": false,
+      "keySource": "none",
+      "hasCredentials": false,
+      "envVarName": "OPENAI_API_KEY",
+      "status": "unconfigured",
+      "notes": "Set OPENAI_API_KEY on the server or provide a session-only token in the AI Gateway."
+    },
+    {
+      "id": "prov_anthropic",
+      "providerType": "anthropic",
+      "name": "Anthropic",
+      "baseUrl": "https://api.anthropic.com/v1",
+      "enabled": false,
+      "keySource": "none",
+      "hasCredentials": false,
+      "envVarName": "ANTHROPIC_API_KEY",
+      "status": "unconfigured",
+      "notes": "Set ANTHROPIC_API_KEY on the server or provide a session-only token in the AI Gateway."
+    },
+    {
+      "id": "prov_openrouter",
+      "providerType": "openrouter",
+      "name": "OpenRouter",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "enabled": false,
+      "keySource": "env",
+      "hasCredentials": true,
+      "envVarName": "OPENROUTER_API_KEY",
+      "status": "connected",
+      "notes": "Multi-provider OpenAI-compatible router. Set OPENROUTER_API_KEY or a session-only token."
+    },
+    {
+      "id": "prov_ollama",
+      "providerType": "ollama",
+      "name": "Ollama (Local PC)",
+      "baseUrl": "http://127.0.0.1:11434",
+      "enabled": false,
+      "keySource": "companion",
+      "hasCredentials": false,
+      "status": "companion_required",
+      "notes": "Localhost models run on your Windows machine through the DevOS Windows Local Companion."
+    },
+    {
+      "id": "prov_groq",
+      "providerType": "groq",
+      "name": "Groq (Free Tier)",
+      "baseUrl": "https://api.groq.com/openai/v1",
+      "enabled": true,
+      "keySource": "env",
+      "hasCredentials": true,
+      "envVarName": "GROQ_API_KEY",
+      "status": "connected",
+      "notes": "Fast free-tier cloud inference (Llama 3.3, Qwen Coder). Add GROQ_API_KEY in Settings > Secrets."
+    },
+    {
+      "id": "prov_cerebras",
+      "providerType": "cerebras",
+      "name": "Cerebras (Free Tier)",
+      "baseUrl": "https://api.cerebras.ai/v1",
+      "enabled": true,
+      "keySource": "none",
+      "hasCredentials": false,
+      "envVarName": "CEREBRAS_API_KEY",
+      "status": "unconfigured",
+      "notes": "High-speed free-tier OpenAI-compatible inference. Add CEREBRAS_API_KEY in Settings > Secrets."
+    },
+    {
+      "id": "prov_mistral",
+      "providerType": "mistral",
+      "name": "Mistral AI (Free Tier)",
+      "baseUrl": "https://api.mistral.ai/v1",
+      "enabled": true,
+      "keySource": "env",
+      "hasCredentials": true,
+      "envVarName": "MISTRAL_API_KEY",
+      "status": "connected",
+      "notes": "Free-tier developer API (Mistral Small, Codestral). Add MISTRAL_API_KEY in Settings > Secrets."
+    },
+    {
+      "id": "prov_nvidia",
+      "providerType": "nvidia",
+      "name": "NVIDIA NIM (Free Credits)",
+      "baseUrl": "https://integrate.api.nvidia.com/v1",
+      "enabled": true,
+      "keySource": "env",
+      "hasCredentials": true,
+      "envVarName": "NVIDIA_API_KEY",
+      "status": "connected",
+      "notes": "Free developer trial API credits for DeepSeek, Qwen, and Llama. Add NVIDIA_API_KEY in Settings > Secrets."
+    },
+    {
+      "id": "prov_huggingface",
+      "providerType": "huggingface",
+      "name": "Hugging Face Router",
+      "baseUrl": "https://router.huggingface.co/v1",
+      "enabled": true,
+      "keySource": "none",
+      "hasCredentials": false,
+      "envVarName": "HF_TOKEN",
+      "status": "unconfigured",
+      "notes": "OpenAI-compatible router for open-weights models. Add HF_TOKEN in Settings > Secrets."
+    },
+    {
+      "id": "prov_freellmapi",
+      "providerType": "freellmapi",
+      "name": "FreeLLMAPI (Hosted HTTPS)",
+      "baseUrl": "",
+      "enabled": true,
+      "keySource": "env",
+      "hasCredentials": true,
+      "envVarName": "FREELLMAPI_KEY",
+      "status": "unconfigured",
+      "notes": "Connect a hosted HTTPS FreeLLMAPI URL + key (auto-routes across your aggregated free keys).",
+      "lastError": "External provider endpoints must use HTTPS."
+    }
+  ],
+  "models": [
+    {
+      "id": "mod_gemini_helium",
+      "providerId": "prov_gemini",
+      "providerType": "gemini",
+      "modelName": "gemini-helium",
+      "displayName": "Gemini Helium",
+      "enabled": true,
+      "capabilities": [
+        "code",
+        "reasoning",
+        "planning",
+        "streaming",
+        "json"
+      ],
+      "tier": "standard",
+      "isDiscovered": true
+    },
+    {
+      "id": "mod_gemini_flash_lite",
+      "providerId": "prov_gemini",
+      "providerType": "gemini",
+      "modelName": "gemini-3.5-flash-lite",
+      "displayName": "Gemini 3.5 Flash Lite",
+      "enabled": true,
+      "capabilities": [
+        "code",
+        "explanation",
+        "streaming",
+        "json"
+      ],
+      "tier": "standard",
+      "isDiscovered": true
+    },
+    {
+      "id": "mod_gemini_neon",
+      "providerId": "prov_gemini",
+      "providerType": "gemini",
+      "modelName": "gemini-4-neon",
+      "displayName": "Gemini 4 Neon",
+      "enabled": false,
+      "capabilities": [
+        "code",
+        "architecture",
+        "deep-reasoning",
+        "streaming",
+        "json"
+      ],
+      "tier": "paid_required",
+      "isDiscovered": true
+    },
+    {
+      "id": "mod_gemini_carbon",
+      "providerId": "prov_gemini",
+      "providerType": "gemini",
+      "modelName": "gemini-4-carbon",
+      "displayName": "Gemini 4 Carbon",
+      "enabled": false,
+      "capabilities": [
+        "debugging",
+        "security-audit",
+        "architecture",
+        "streaming",
+        "json"
+      ],
+      "tier": "paid_required",
+      "isDiscovered": true
+    },
+    {
+      "id": "mod_ollama_qwen",
+      "providerId": "prov_ollama",
+      "providerType": "ollama",
+      "modelName": "qwen2.5-coder:7b",
+      "displayName": "Qwen 2.5 Coder 7B (Local)",
+      "enabled": false,
+      "capabilities": [
+        "code",
+        "local"
+      ],
+      "tier": "local",
+      "isDiscovered": false
+    },
+    {
+      "id": "mod_groq_llama33",
+      "providerId": "prov_groq",
+      "providerType": "groq",
+      "modelName": "llama-3.3-70b-versatile",
+      "displayName": "Llama 3.3 70B (Groq Free)",
+      "enabled": true,
+      "capabilities": [
+        "code",
+        "reasoning",
+        "json"
+      ],
+      "tier": "standard",
+      "isDiscovered": true
+    },
+    {
+      "id": "mod_groq_qwen_coder",
+      "providerId": "prov_groq",
+      "providerType": "groq",
+      "modelName": "qwen-qwq-32b",
+      "displayName": "Qwen QwQ 32B (Groq Free)",
+      "enabled": true,
+      "capabilities": [
+        "code",
+        "reasoning"
+      ],
+      "tier": "standard",
+      "isDiscovered": true
+    },
+    {
+      "id": "mod_openrouter_free_llama",
+      "providerId": "prov_openrouter",
+      "providerType": "openrouter",
+      "modelName": "meta-llama/llama-3.3-70b-instruct:free",
+      "displayName": "Llama 3.3 70B :free (OpenRouter)",
+      "enabled": true,
+      "capabilities": [
+        "code",
+        "reasoning",
+        "json"
+      ],
+      "tier": "standard",
+      "isDiscovered": true
+    },
+    {
+      "id": "mod_openrouter_free_deepseek",
+      "providerId": "prov_openrouter",
+      "providerType": "openrouter",
+      "modelName": "deepseek/deepseek-chat-v3-0324:free",
+      "displayName": "DeepSeek V3 :free (OpenRouter)",
+      "enabled": true,
+      "capabilities": [
+        "code",
+        "reasoning",
+        "json"
+      ],
+      "tier": "standard",
+      "isDiscovered": true
+    },
+    {
+      "id": "mod_cerebras_llama33",
+      "providerId": "prov_cerebras",
+      "providerType": "cerebras",
+      "modelName": "llama-3.3-70b",
+      "displayName": "Llama 3.3 70B (Cerebras Free)",
+      "enabled": true,
+      "capabilities": [
+        "code",
+        "reasoning"
+      ],
+      "tier": "standard",
+      "isDiscovered": true
+    },
+    {
+      "id": "mod_mistral_small",
+      "providerId": "prov_mistral",
+      "providerType": "mistral",
+      "modelName": "mistral-small-latest",
+      "displayName": "Mistral Small (Free Tier)",
+      "enabled": true,
+      "capabilities": [
+        "code",
+        "reasoning",
+        "json"
+      ],
+      "tier": "standard",
+      "isDiscovered": true
+    },
+    {
+      "id": "mod_mistral_codestral",
+      "providerId": "prov_mistral",
+      "providerType": "mistral",
+      "modelName": "codestral-latest",
+      "displayName": "Codestral (Mistral Coding)",
+      "enabled": true,
+      "capabilities": [
+        "code",
+        "debugging"
+      ],
+      "tier": "standard",
+      "isDiscovered": true
+    },
+    {
+      "id": "mod_nvidia_llama33",
+      "providerId": "prov_nvidia",
+      "providerType": "nvidia",
+      "modelName": "meta/llama-3.3-70b-instruct",
+      "displayName": "Llama 3.3 70B (NVIDIA NIM)",
+      "enabled": true,
+      "capabilities": [
+        "code",
+        "reasoning"
+      ],
+      "tier": "standard",
+      "isDiscovered": true
+    },
+    {
+      "id": "mod_hf_qwen_coder",
+      "providerId": "prov_huggingface",
+      "providerType": "huggingface",
+      "modelName": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "displayName": "Qwen 2.5 Coder 32B (HF Router)",
+      "enabled": true,
+      "capabilities": [
+        "code",
+        "debugging"
+      ],
+      "tier": "standard",
+      "isDiscovered": true
+    },
+    {
+      "id": "mod_freellmapi_auto",
+      "providerId": "prov_freellmapi",
+      "providerType": "freellmapi",
+      "modelName": "auto",
+      "displayName": "FreeLLMAPI Auto Router",
+      "enabled": true,
+      "capabilities": [
+        "code",
+        "reasoning",
+        "json"
+      ],
+      "tier": "standard",
+      "isDiscovered": true
+    }
+  ],
+  "routingPolicies": [
+    {
+      "taskType": "code_generation",
+      "label": "Code Generation",
+      "primaryModelId": "mod_gemini_helium",
+      "fallbackModelIds": [
+        "mod_gemini_flash_lite",
+        "mod_groq_llama33",
+        "mod_openrouter_free_deepseek",
+        "mod_openrouter_free_llama",
+        "mod_cerebras_llama33",
+        "mod_mistral_codestral",
+        "mod_nvidia_llama33",
+        "mod_hf_qwen_coder",
+        "mod_freellmapi_auto"
+      ]
+    },
+    {
+      "taskType": "architecture",
+      "label": "Architecture & Planning",
+      "primaryModelId": "mod_gemini_helium",
+      "fallbackModelIds": [
+        "mod_gemini_flash_lite",
+        "mod_groq_llama33",
+        "mod_openrouter_free_deepseek",
+        "mod_openrouter_free_llama",
+        "mod_cerebras_llama33",
+        "mod_mistral_codestral",
+        "mod_nvidia_llama33",
+        "mod_hf_qwen_coder",
+        "mod_freellmapi_auto"
+      ]
+    },
+    {
+      "taskType": "debugging",
+      "label": "Debugging & Root Cause",
+      "primaryModelId": "mod_gemini_helium",
+      "fallbackModelIds": [
+        "mod_gemini_flash_lite",
+        "mod_groq_llama33",
+        "mod_openrouter_free_deepseek",
+        "mod_openrouter_free_llama",
+        "mod_cerebras_llama33",
+        "mod_mistral_codestral",
+        "mod_nvidia_llama33",
+        "mod_hf_qwen_coder",
+        "mod_freellmapi_auto"
+      ]
+    },
+    {
+      "taskType": "explanation",
+      "label": "Code Explanation",
+      "primaryModelId": "mod_gemini_flash_lite",
+      "fallbackModelIds": [
+        "mod_gemini_helium",
+        "mod_groq_llama33",
+        "mod_openrouter_free_deepseek",
+        "mod_openrouter_free_llama",
+        "mod_cerebras_llama33",
+        "mod_mistral_codestral",
+        "mod_nvidia_llama33",
+        "mod_hf_qwen_coder",
+        "mod_freellmapi_auto"
+      ]
+    },
+    {
+      "taskType": "dependency_analysis",
+      "label": "Dependency Analysis",
+      "primaryModelId": "mod_gemini_flash_lite",
+      "fallbackModelIds": [
+        "mod_gemini_helium",
+        "mod_groq_llama33",
+        "mod_openrouter_free_deepseek",
+        "mod_openrouter_free_llama",
+        "mod_cerebras_llama33",
+        "mod_mistral_codestral",
+        "mod_nvidia_llama33",
+        "mod_hf_qwen_coder",
+        "mod_freellmapi_auto"
+      ]
+    },
+    {
+      "taskType": "devops",
+      "label": "DevOps & Deployment",
+      "primaryModelId": "mod_gemini_helium",
+      "fallbackModelIds": [
+        "mod_gemini_flash_lite",
+        "mod_groq_llama33",
+        "mod_openrouter_free_deepseek",
+        "mod_openrouter_free_llama",
+        "mod_cerebras_llama33",
+        "mod_mistral_codestral",
+        "mod_nvidia_llama33",
+        "mod_hf_qwen_coder",
+        "mod_freellmapi_auto"
+      ]
+    }
+  ],
+  "agentRuns": [
+    {
+      "id": "run_9577d99831dd",
+      "projectId": "proj_task_api",
+      "agentRole": "architect",
+      "prompt": "Review the current project architecture and propose concrete improvements for reliability and testability.",
+      "status": "running",
+      "summary": "",
+      "planSteps": [],
+      "proposedChanges": [],
+      "proposedCommands": [],
+      "createdAt": "2026-12-22T11:51:28.500Z"
+    }
+  ],
+  "approvals": [],
+  "deployments": [],
+  "auditLog": [],
+  "lastTestResults": [
+    {
+      "name": "Path traversal guard",
+      "passed": true,
+      "detail": "Blocked ../../etc/passwd cleanly",
+      "ranAt": "2026-12-22T12:36:38.380Z"
+    },
+    {
+      "name": "Valid workspace path resolution",
+      "passed": true,
+      "detail": "Resolved to /tmp/devos-test-root/src/index.ts",
+      "ranAt": "2026-12-22T12:36:38.380Z"
+    },
+    {
+      "name": "Starter workspace read check",
+      "passed": true,
+      "detail": "Read acme-task-api/server.js (1701 bytes)",
+      "ranAt": "2026-12-22T12:36:38.380Z"
+    },
+    {
+      "name": "Database schema & migrations",
+      "passed": true,
+      "detail": "Schema v3, 3 migration(s) applied",
+      "ranAt": "2026-12-22T12:36:38.380Z"
+    },
+    {
+      "name": "AI Gateway routing policies",
+      "passed": true,
+      "detail": "11 providers, 15 models, 6 route policies",
+      "ranAt": "2026-12-22T12:36:38.380Z"
+    }
+  ],
+  "buildHistory": []
+}

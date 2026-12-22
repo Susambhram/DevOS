@@ -1,0 +1,6 @@
+{
+  "name": "DevOS",
+  "description": "AI-native software development operating system with Unified AI Gateway, Monaco IDE, multi-agent orchestration, dependency management, runtime control, GitHub sync, deployment adapters, and Windows Local Companion.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
